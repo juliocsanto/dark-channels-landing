@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern SAP Dev for Teams — AI-Assisted ABAP Without the Hidden Bugs</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #15181E;
+      color: #D8DCE4;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: #00B8F1; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid #22272F;
+    }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── HEADER / HERO ── */
+    header {
+      background-color: #0F1216;
+      border-bottom: 1px solid #22272F;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .seal {
+      background-color: #00B8F1;
+      color: #0F1216;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .logo-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 80px 0 72px;
+      border-bottom: 1px solid #22272F;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00B8F1;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4.5vw, 42px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.22;
+      margin-bottom: 24px;
+    }
+
+    h1 span { color: #00B8F1; }
+
+    .hero-sub {
+      font-size: 17px;
+      color: #9AA0AC;
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #00B8F1;
+      color: #0F1216;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary:hover { background-color: #00CFFF; }
+
+    /* ── SECTION HEADINGS ── */
+    h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    /* ── PROBLEM ── */
+    .problem-block + .problem-block { margin-top: 32px; }
+
+    .problem-block p {
+      color: #9AA0AC;
+      font-size: 15px;
+    }
+
+    .problem-lead {
+      font-weight: 700;
+      color: #D8DCE4;
+    }
+
+    /* ── OFFER (what we do) ── */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .offer-grid { grid-template-columns: 1fr 1fr; }
+      .offer-card:first-child { grid-column: 1 / -1; }
+    }
+
+    .offer-card {
+      background-color: #1C2028;
+      border: 1px solid #2A3040;
+      border-radius: 6px;
+      padding: 28px 24px;
+    }
+
+    .offer-card .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #00B8F1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .offer-card p {
+      font-size: 14px;
+      color: #9AA0AC;
+      margin-top: 8px;
+    }
+
+    /* ── VALUE BULLETS ── */
+    .value-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .value-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .value-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background-color: #00B8F11A;
+      border: 1px solid #00B8F133;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #00B8F1;
+      font-weight: 800;
+    }
+
+    .value-text strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .value-text span {
+      font-size: 14px;
+      color: #9AA0AC;
+    }
+
+    /* ── WHO ── */
+    .who-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .who-list li {
+      padding-left: 20px;
+      position: relative;
+      font-size: 15px;
+      color: #9AA0AC;
+    }
+
+    .who-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      background-color: #00B8F1;
+      border-radius: 50%;
+    }
+
+    /* ── FORM ── */
+    #contact {
+      background-color: #0F1216;
+      border-top: 1px solid #22272F;
+      border-bottom: none;
+    }
+
+    .form-intro {
+      font-size: 15px;
+      color: #9AA0AC;
+      margin-bottom: 36px;
+      max-width: 580px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      background-color: #1C2028;
+      border: 1px solid #2A3040;
+      border-radius: 4px;
+      color: #D8DCE4;
+      font-size: 15px;
+      font-family: inherit;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #00B8F1;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      display: inline-block;
+      background-color: #00B8F1;
+      color: #0F1216;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      align-self: flex-start;
+      transition: background-color 0.15s ease;
+    }
+    .btn-submit:hover { background-color: #00CFFF; }
+
+    .form-note {
+      font-size: 12px;
+      color: #6B7280;
+      margin-top: -8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #3E4552;
+      background-color: #0F1216;
+      border-top: 1px solid #22272F;
+    }
+
+    footer .seal-footer {
+      display: inline-block;
+      background-color: #00B8F1;
+      color: #0F1216;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="seal">MODERN SAP DEV</span>
+      <span class="logo-name">for Teams</span>
+    </div>
+  </header>
+
+  <!-- HERO / HEADLINE -->
+  <section id="hero">
+    <div class="container">
+      <span class="hero-eyebrow">AI-Assisted ABAP Development</span>
+      <h1>Your team is adopting AI in SAP development.<br><span>Here's what goes wrong</span> — and how to fix it before it reaches production.</h1>
+      <p class="hero-sub">I work with ABAP dev teams to set up a workflow for AI-assisted development that catches the authorization gaps, performance killers, and data logic errors that AI consistently misses.</p>
+      <a href="#contact" class="btn-primary">Tell me about your team</a>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section id="problem">
+    <div class="container">
+      <h2>The Problem</h2>
+
+      <div class="problem-block">
+        <h3>AI doesn't understand your system.</h3>
+        <p><span class="problem-lead">Your developers use AI to write ABAP. The code compiles, passes syntax check, moves through transport — and then fails silently on real data in production.</span> Why? Because AI has never seen your authorization model, your volume of data, or what those tables mean in your procurement process.</p>
+      </div>
+
+      <div class="problem-block">
+        <h3>Silent bugs scale faster than visible ones.</h3>
+        <p>An AUTHORITY-CHECK that doesn't exist compiles fine. A SELECT in a loop works on 50 rows in sandbox and locks your database with 200,000 rows in production. A field that doesn't exist fails fast — but the bugs that slip through are the ones that reach your users first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE OFFER -->
+  <section id="offer">
+    <div class="container">
+      <h2>What I Do for Dev Teams</h2>
+      <div class="offer-grid">
+
+        <div class="offer-card">
+          <span class="tag">Workshop</span>
+          <h3>Modern ABAP Training for Dev Teams</h3>
+          <p>4–8 hour remote workshop covering RAP, CDS, Clean ABAP, and how to use AI in the development workflow without shipping invisible bugs. Delivered with real ABAP code examples, code review checklists, and hands-on scenarios from your domain (MM, SD, FI, EWM).</p>
+        </div>
+
+        <div class="offer-card">
+          <span class="tag">Mentoring</span>
+          <h3>1:1 SAP Dev Mentoring</h3>
+          <p>Monthly sessions (4x 1h each) for developers evolving from classic ABAP to modern patterns — or teams building on SAP BTP/CAP. Includes code review, architecture assessment, and AI integration workflow.</p>
+        </div>
+
+        <div class="offer-card">
+          <span class="tag">Coming Month 6–9</span>
+          <h3>Functional Knowledge for ABAP Developers</h3>
+          <p>A recorded track covering MM, SD, FI, EWM, and TM for developers — not functional consultants. Key tables, process flows, and the pitfalls that only make sense when you understand the business.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 VALUE BULLETS -->
+  <section id="value">
+    <div class="container">
+      <h2>What Your Team Gets</h2>
+      <ul class="value-list">
+        <li>
+          <div class="value-icon">1</div>
+          <div class="value-text">
+            <strong>Visibility into where AI helps and where it creates risk</strong>
+            <span>A clear map of the gaps AI misses in your ABAP context — authorization, performance, data logic.</span>
+          </div>
+        </li>
+        <li>
+          <div class="value-icon">2</div>
+          <div class="value-text">
+            <strong>Workflow checklist for AI-assisted ABAP</strong>
+            <span>A practical checklist your team can use in every development cycle to catch silent bugs before production.</span>
+          </div>
+        </li>
+        <li>
+          <div class="value-icon">3</div>
+          <div class="value-text">
+            <strong>Real ABAP examples from your module</strong>
+            <span>Code review frameworks and hands-on scenarios drawn from MM, SD, FI, EWM — not generic tutorials.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHO THIS IS FOR -->
+  <section id="who">
+    <div class="container">
+      <h2>Who This Is For</h2>
+      <ul class="who-list">
+        <li>Teams migrating to S/4HANA and adopting AI in development</li>
+        <li>Companies building on SAP BTP / ABAP Cloud / CAP who need to balance speed with reliability</li>
+        <li>Senior ABAP developers making the jump from classic ABAP to modern patterns</li>
+        <li>Teams shipping custom code that has to handle real data volumes and authorization models</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact">
+    <div class="container">
+      <h2>Tell Me About Your Team's Situation</h2>
+      <p class="form-intro">Fill out the short form below. Tell me about your team's situation, your biggest challenge right now, and what you're trying to avoid. No sales call — just a diagnostic to see if I can help.</p>
+
+      <form action="https://formspree.io/f/SEU_FORM_ID" method="POST">
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="company">Company / Team</label>
+          <input type="text" id="company" name="company" placeholder="Company or team name" />
+        </div>
+
+        <div>
+          <label for="message">Your situation and biggest challenge</label>
+          <textarea id="message" name="message" placeholder="Describe your team's current setup, what you're building or migrating, and the biggest risk you're trying to avoid." required></textarea>
+        </div>
+
+        <p class="form-note">No spam. No sales calls. I read every submission and reply personally.</p>
+        <button type="submit" class="btn-submit">Send — get the diagnostic</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="seal-footer">MODERN SAP DEV</div>
+    <p>Modern SAP Dev for Teams — turning AI from a liability into a multiplier.</p>
+  </footer>
+
+</body>
+</html>
